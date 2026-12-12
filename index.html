@@ -1,0 +1,404 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relational DataBest 2026! Top 100 ranked games</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{font-family:Mitr,sans-serif;color:#fff;background:linear-gradient(#14146e 0 25%,#3b148c 25% 50%,#6a1b9a 50% 75%,#9c27a8 75%) fixed #14146e}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(#fff 3px,transparent 4px) 0 0/130px 110px,radial-gradient(#fff 2px,transparent 3px) 60px 50px/90px 140px;opacity:.5;animation:snow 14s linear infinite}
+@keyframes snow{to{background-position:0 440px,60px 610px}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}html{scroll-behavior:auto}.slide{animation:none}}
+main{position:relative}
+h1,h2{font-weight:500;text-shadow:3px 3px 0 #0a0a45}
+input,select,button{font:inherit;padding:10px;border:3px solid #0a0a45;background:#fff;color:#14146e;width:100%;margin-top:8px}
+button{background:#d32f2f;color:#fff;border-color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#2e9e3f}
+button.ghost{background:transparent;border-color:#ffffff99}
+:focus-visible{outline:4px solid #ffd54f}
+.num{font-family:"Press Start 2P",monospace;color:#ffd54f;font-size:.75rem}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:clamp(.9rem,2.5vh,1.3rem)}
+td,th{padding:.7vh 8px;border-bottom:2px dashed #ffffff55;text-align:left}
+#msg{min-height:1.6em;margin-top:8px;color:#ffd54f}
+[hidden]{display:none!important}
+.hint{font-size:.85rem;opacity:.85;margin-top:6px}
+
+/* ===== หน้าเต็มจอ เลื่อนทีละหน้าแบบ PDF ===== */
+.page{min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;padding:2.5vh 3vw;display:flex;flex-direction:column;justify-content:center}
+.box{background:#14146ee6;border:4px solid #fff;box-shadow:6px 6px 0 #0a0a45;padding:1.6vh 1.6vw;width:100%;max-width:1500px;margin:0 auto}
+.box>h2{font-size:clamp(1.2rem,4vh,2rem);margin-bottom:1vh}
+.slidepg .box{flex:1;display:flex;flex-direction:column}
+
+/* หน้าปก */
+.cover{position:relative;overflow:hidden;padding:0;background:#14146e}
+.scene{position:absolute;inset:0;z-index:0}
+.scene svg{display:block;width:100%;height:100%}
+.cover:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(#fff 3px,transparent 4px) 0 0/130px 110px,radial-gradient(#fff 2px,transparent 3px) 60px 50px/90px 140px;opacity:.55;animation:snow 14s linear infinite}
+@media(prefers-reduced-motion:reduce){.cover:after{animation:none}}
+.title{position:relative;z-index:1;margin:auto;display:flex;justify-content:center;padding:0 3vw 11vh}
+.panel{background:#0a0a45ee;border:4px solid #fff;box-shadow:6px 6px 0 #00002e;padding:2vh 1.6vw;width:fit-content;max-width:90vw;margin:0 auto;text-align:center}
+.band{font-family:"Press Start 2P",monospace;color:#b3f0ff;font-size:clamp(.55rem,1.7vw,1.3rem);line-height:1.6;margin-bottom:1.5vh}
+.kicker{font-family:"Press Start 2P",monospace;color:#ffd54f;font-size:clamp(.85rem,2.4vw,2.2rem);line-height:1.5;text-shadow:4px 4px 0 #000}
+.title h1{font-size:clamp(1.8rem,7vh,3.6rem);margin:.8vh 0;text-shadow:3px 3px 0 #000}
+.title p.sub{color:#fff;font-size:clamp(.9rem,2.4vh,1.2rem)}
+.go{position:absolute;z-index:3;left:50%;bottom:1.5vh;transform:translateX(-50%);white-space:nowrap;background:#0a0a45e6;color:#ffd54f;border:3px solid #fff;padding:6px 18px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+@media(prefers-reduced-motion:reduce){.go{animation:none}}
+
+/* สไลด์ */
+.tabs{display:flex;gap:6px}.tabs button{margin:0}
+.shead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:1.2vh 0 .6vh}
+.shead h2{font-size:clamp(1.1rem,3.6vh,1.9rem)}
+#slide{flex:1;display:flex;flex-direction:column;min-height:0}
+.slide{flex:1;display:flex;flex-direction:column;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateX(16px)}}
+.srow{flex:1;min-height:2.3rem;display:grid;grid-template-columns:3.4rem 1fr auto minmax(8rem,16rem);gap:12px;align-items:center;padding:0 10px;border-bottom:2px dashed #ffffff55;font-size:clamp(1rem,3.3vh,1.8rem)}
+.srow .num{font-size:clamp(.7rem,2vh,1rem)}
+.srow .p{font-family:"Press Start 2P",monospace;color:#ffd54f;font-size:clamp(.7rem,2vh,1rem)}
+.srow.got{background:#2e9e3f66}
+.srow .by{font-size:clamp(.75rem,2vh,1rem);text-align:right}
+.snav{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.2vh}
+.snav>*{flex:1;margin:0;width:auto;min-width:8rem}
+
+/* ผู้คุมเกม */
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.row3{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.row3>*{flex:1;margin-top:0}
+.rescard{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;margin-top:8px;border:3px solid #fff;background:#0a0a45}
+.rescard.ok{border-color:#2e9e3f}.rescard.bad{border-color:#d32f2f;display:block}
+.rescard button{width:auto;margin:0;white-space:nowrap}
+.rescard button:disabled{background:#555;cursor:not-allowed}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px dashed #ffffff55;font-size:.9rem}
+.rec button{width:auto;margin:0;padding:2px 10px;background:#555}
+
+/* จุดบอกหน้า */
+.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:5}
+.dots a{display:block;width:14px;height:14px;border:2px solid #fff;background:#0a0a45}
+.dots a.on{background:#ffd54f}
+@media(max-width:700px){.dots{display:none}.srow{grid-template-columns:2.6rem 1fr auto;}.srow .by{display:none}}
+.srow.flash{outline:3px solid #ffd54f;outline-offset:-3px}
+.modal{position:fixed;inset:0;z-index:20;background:#000000b3;display:flex;align-items:flex-start;justify-content:center;padding:6vh 3vw}
+.modal .box{max-width:780px;max-height:88vh;overflow:auto;margin:0}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mhead button{width:auto;margin:0;padding:4px 14px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:8px}
+.names label{font-size:.8rem}.names input{margin-top:2px;padding:6px}
+details.nm{margin-top:12px;border:3px dashed #ffd54f;padding:8px 10px}
+details.nm summary{cursor:pointer;color:#ffd54f}
+</style></head><body>
+<nav class="dots" id="dots" aria-label="หน้า"><a href="#p1" aria-label="หน้าปก"></a><a href="#p2" aria-label="สไลด์อันดับ"></a><a href="#p3" aria-label="คะแนนกลุ่ม"></a><a href="#p4" aria-label="คะแนน MVP"></a><a href="#p5" aria-label="ผู้คุมเกม"></a></nav>
+<main>
+<section class="page cover" id="p1">
+<div class="scene" id="scene" aria-hidden="true"></div>
+<div class="title"><div class="panel"><p class="band">DATA SCIENCE AND DATA ANALYTICS</p><p class="kicker">Relational DataBest 2026!</p><h1>Top 100 ranked games</h1><p class="sub">เกมจัดอันดับ Top 100 · 3 หัวข้อ · 12 กลุ่ม</p></div></div>
+<p class="go">▼ เลื่อนลงเพื่อเริ่มเกม</p>
+</section>
+
+<section class="page slidepg" id="p2"><div class="box">
+<div class="tabs" id="tabs"></div>
+<div class="shead"><h2 id="stitle"></h2><span><span id="prog"></span> · สไลด์ <b id="pg"></b></span></div>
+<div id="slide" role="list"></div>
+<div class="snav">
+<button type="button" id="prev">◀ ก่อนหน้า</button>
+<select id="jump" aria-label="ไปที่สไลด์"></select>
+<button type="button" id="next">ถัดไป ▶</button>
+<button type="button" id="sbtn">🔎 ค้นหาอันดับ</button>
+<button type="button" class="ghost" id="play" aria-pressed="false">▶ เล่นอัตโนมัติ</button>
+<button type="button" class="ghost" id="hide" aria-pressed="false">ซ่อนคำที่ยังไม่มีใครตอบ</button>
+</div>
+</div></section>
+
+<section class="page" id="p3"><div class="box"><h2>🏆 คะแนนกลุ่ม</h2><div class="wrap"><table id="score"></table></div></div></section>
+
+<section class="page" id="p4"><div class="box"><h2>⭐ คะแนนเดี่ยว (MVP) — Top 10</h2><div class="wrap"><table id="mvp"></table></div></div></section>
+
+<section class="page" id="p5"><div class="box"><h2>🔎 ผู้คุมเกม: เช็คอันดับคำตอบจากกระดาษ</h2>
+<div class="tabs" id="tabs2"></div>
+<p class="hint">พิมพ์คำที่กลุ่มเขียนตอบ ระบบจะบอกอันดับและคะแนนทันที (ค้นในหัวข้อ: <b id="cur"></b>) แล้วกดปุ่มเพื่อให้คะแนนกลุ่ม</p>
+<div class="row2">
+<label>กลุ่มที่ตอบ<select id="g"></select></label>
+<label>ชื่อเล่น (ไม่ใส่ก็ได้)<input id="n" maxlength="20" autocomplete="off"></label>
+</div>
+<input id="a" type="search" placeholder="พิมพ์คำที่กลุ่มเขียนตอบ เช่น ข้าวไข่เจียว" autocomplete="off">
+<div id="res"></div>
+<p id="msg" role="status"></p>
+<p id="net" class="hint" role="status">🔴 ยังไม่เชื่อมต่อออนไลน์</p>
+<details class="nm"><summary>✏️ ตั้งชื่อกลุ่ม (ไม่ตั้งก็ใช้ "กลุ่ม 1–12")</summary><div class="names" id="names"></div></details>
+<h3 style="margin-top:10px;font-weight:500">บันทึกล่าสุด (กด ✕ เพื่อลบถ้ากรอกผิด)</h3>
+<div id="recent"></div>
+<div class="row3">
+<button type="button" class="ghost" id="exp">สำรองข้อมูล (ดาวน์โหลด)</button>
+<button type="button" class="ghost" id="imp">โหลดข้อมูลสำรอง</button>
+<button type="button" class="ghost" id="rst">ล้างคะแนนทั้งหมด</button>
+</div>
+<input type="file" id="file" accept="application/json" hidden>
+</div></section>
+</main>
+<div class="modal" id="sm" hidden role="dialog" aria-modal="true" aria-label="ค้นหาอันดับ"><div class="box">
+<div class="mhead"><h2>🔎 ค้นหาอันดับ</h2><button type="button" id="sclose" class="ghost">ปิด ✕</button></div>
+<div class="tabs" id="tabs3"></div>
+<p class="hint">พิมพ์คำที่ต้องการดูอันดับ (ค้นในหัวข้อ: <b id="scur"></b>) กด "ดูในสไลด์" เพื่อไปยังอันดับนั้น</p>
+<input id="sq" type="search" placeholder="เช่น ข้าวไข่เจียว" autocomplete="off">
+<div id="sres"></div>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const DATA=[["ข้าวกะเพราหมูสับ", "ข้าวกะเพราหมูกรอบ", "ข้าวผัดหมู", "ข้าวไข่เจียวหมูสับ", "ข้าวกะเพราไก่", "ข้าวผัดกุ้ง", "ข้าวหมูทอดกระเทียม", "ข้าวคะน้าหมูกรอบ", "ผัดซีอิ๊วหมู", "สุกี้แห้งหมู", "สุกี้น้ำหมู", "ข้าวผัดพริกแกงหมูกรอบ", "ข้าวกะเพราทะเล", "ข้าวกะเพราเนื้อ", "ข้าวผัดปู", "ข้าวผัดไข่", "ข้าวไข่ข้นกุ้ง", "ราดหน้าหมูหมัก", "ผัดมาม่าขี้เมาทะเล", "ข้าวผัดอเมริกัน", "ข้าวผัดพริกแกงหมู", "ข้าวกะเพราหมูชิ้น", "ข้าวกะเพราหมูยอ", "ข้าวกะเพราเครื่องในไก่", "ข้าวไข่เจียวกุ้งสับ", "ข้าวไก่ทอดกระเทียม", "ข้าวหมูผัดน้ำมันหอย", "ข้าวผัดผงกะหรี่ทะเล", "ข้าวผัดแหนม", "ข้าวผัดกุนเชียง", "ข้าวผัดต้มยำทะเล", "ข้าวผัดเขียวหวานไก่", "ข้าวผัดปลากระป๋อง", "ข้าวผัดพริกเผาหมูกรอบ", "ข้าวผัดพริกเผาทะเล", "ข้าวคะน้าหมูชิ้น", "ข้าวคะน้าปลาเค็ม", "ข้าวผัดผักบุ้งหมูกรอบ", "ข้าวผัดผักรวมมิตร", "ข้าวผัดหน่อไม้หมูสับ", "ข้าวผัดถั่วฝักยาวหมูสับ", "ข้าวผัดกระเฉดหมูกรอบ", "ข้าวผัดพริกหยวกหมู", "ข้าวผัดเปรี้ยวหวานหมู", "ข้าวผัดเปรี้ยวหวานไก่", "ข้าวผัดขิงไก่", "ข้าวผัดขิงหมู", "ข้าวผัดฉ่าทะเล", "ข้าวผัดฉ่าปลาดุก", "ข้าวผัดพริกไทยดำหมู", "ข้าวผัดพริกไทยดำเนื้อ", "ข้าวกะเพราไข่เยี่ยวม้า", "ข้าวกะเพราปลาหมึก", "ข้าวกะเพรากุ้ง", "ข้าวกะเพราเบคอน", "ข้าวกะเพราปลากระป๋อง", "ข้าวกะเพราหมูเด้ง", "ข้าวกะเพราลูกชิ้น", "ข้าวกะเพราตับหมู", "ข้าวกะเพราเป็ด", "ข้าวต้มหมูสับ", "ข้าวต้มทะเล", "ข้าวต้มกุ้ง", "ข้าวต้มปลา", "ข้าวไข่ระเบิด", "ข้าวไข่ยัดไส้", "ข้าวไข่ดาวทรงเครื่อง", "ข้าวไข่ข้นแฮมชีส", "ข้าวไข่เจียวชะอม", "ข้าวไข่เจียวปู", "ข้าวไข่เจียวแหนม", "ข้าวหมูกรอบคั่วพริกเกลือ", "ข้าวหมูสับคั่วพริกเกลือ", "ข้าวกุ้งคั่วพริกเกลือ", "ข้าวปลาหมึกทอดกระเทียม", "ข้าวกุ้งทอดกระเทียม", "ข้าวตับทอดกระเทียม", "ข้าวเนื้อทอดกระเทียม", "ข้าวผัดกะปิหมูหวาน", "ข้าวผัดน้ำพริกลงเรือ", "ข้าวผัดน้ำพริกนรก", "ข้าวผัดเบคอน", "ข้าวผัดไส้กรอก", "ข้าวผัดปลาเค็ม", "ข้าวผัดปลาทู", "ผัดซีอิ๊วไก่", "ผัดซีอิ๊วทะเล", "ราดหน้าทะเล", "ก๋วยเตี๋ยวคั่วไก่", "ผัดขี้เมาเส้นใหญ่หมู", "ผัดขี้เมาเส้นใหญ่ทะเล", "สุกี้แห้งทะเล", "สุกี้น้ำทะเล", "มาม่าผัดไข่", "มาม่าผัดกะเพรา", "มาม่าต้มยำน้ำข้นทะเล", "ผัดวุ้นเส้นใส่ไข่", "ข้าวผัดผงกะหรี่กุ้ง", "ข้าวผัดผงกะหรี่ปู", "ข้าวผัดพริกแกงปลาดุกกรอบ"], ["น้ำดื่มคริสตัล", "น้ำแข็งแก้ว", "แซนวิชอบร้อน แฮมชีส", "อเมริกาโน่เย็น All Café", "ไส้กรอกชีสไบท์ CP", "ข้าวกะเพราหมูสับ EZYGO", "นมจืดเมจิ", "ผัดซีอิ๊วหมู EZYGO", "โค้ก", "ชาเขียวโออิชิ รสน้ำผึ้งผสมมะนาว", "ไข่ออนเซ็น CP", "ผักโขมอบชีส", "เลย์ รสมันฝรั่งแท้", "มาม่าคัพ รสต้มยำกุ้ง", "เบอร์เกอร์หมูชีส", "ชาไทยเย็น All Café", "นมเปรี้ยวบีทาเก้น", "นมถั่วเหลืองแลคตาซอย", "ขนมปังฟาร์มเฮ้าส์", "อกไก่นุ่ม CP", "เกี๊ยวกุ้ง CP", "ซาลาเปาหมูสับ", "ขนมจีบหมู", "ไข่ต้มยางมะตูม", "โยเกิร์ตเมจิบัลแกเรีย", "เกลือแร่สปอนเซอร์", "เครื่องดื่มชูกำลัง M-150", "กาแฟกระป๋องเบอร์ดี้ โรบัสต้า", "น้ำแร่มิเนเร่", "ไอศกรีมคอร์นเนตโต", "ไอศกรีมกูลิโกะ ปาล์ม", "ช็อกโกแลตคิทแคท", "ป๊อกกี้ รสช็อกโกแลต", "ปลาเส้นทาโร่", "สาหร่ายเถ้าแก่น้อย", "ถั่วโก๋แก่ รสกะทิ", "ขนมปังไส้กรอก", "ครัวซองต์แฮมชีส", "เบอร์ริโต้แฮมชีส", "สปาเก็ตตี้คาโบนาร่า EZYGO", "ข้าวไก่ทอด อิ่มคุ้ม EZYGO", "เส้นใหญ่ราดหน้าหมูนุ่ม EZYGO", "ข้าวเหนียวหมูปิ้ง", "ข้าวปั้นโอนิกิริ แซลมอนย่างซีอิ๊ว", "แหนมตุ้มจิ๋ว", "เกี๊ยวลุยสวน CP", "น้ำพริกนรก", "กิมจิผักกาดขาว", "ฝรั่งแช่บ๊วยพร้อมทาน", "เฉาก๊วยนมสด", "พุดดิ้งมะพร้าวอ่อน", "เค้กกล้วยหอม", "เอแคลร์ครีมสด", "เค้กช็อกโกแลตหน้านิ่ม", "ชิโอะปัง", "ไดฟุกุสตรอว์เบอร์รี", "กล้วยหอมทอง", "น้ำส้มทิปโก้", "น้ำวิตามินซี ซีวิท (C-vitt)", "ชามะนาวลิปตัน", "ชานมไข่มุก All Café", "ชาเขียวมัทฉะเย็น All Café", "สไปรท์", "โซดาสิงห์", "นมช็อกโกแลตโอวัลติน UHT", "นมเปรี้ยวดัชมิลล์", "ขนมคอนเน่", "ขนมปูไทย", "คุกกี้โอรีโอ้", "เยลลี่ฮาริโบ้", "ลูกอมฮอลล์", "ทิชชู่พกพา", "ทิชชู่เปียก", "ผ้าอนามัยโซฟี", "แปรงสีฟันพร้อมยาสีฟันพกพา", "โฟมล้างหน้าแบบซอง", "ครีมกันแดดแบบซอง", "ทรีทเมนต์กรีนไบโอ ซองสีน้ำเงิน", "แชมพูแบบซอง", "สบู่เหลวขวดพกพา", "โรลออนระงับกลิ่นกาย", "ยาดมโป๊ยเซียน", "ยาพาราเซตามอล ไทลินอล", "ยาอมแก้เจ็บคอ สเตร็ปซิล", "พลาสเตอร์ปิดแผล", "หน้ากากอนามัย", "แอลกอฮอล์สเปรย์", "ถุงยางอนามัย", "สายชาร์จโทรศัพท์", "ถ่านไฟฉาย", "ไฟแช็ก", "ร่มพับ", "ปากกาลูกลื่น", "เทปใส", "ขนมแมวเลีย", "อาหารสุนัขแบบซอง", "น้ำยาซักผ้าแบบซอง", "น้ำยาล้างจานซันไลต์ ขวดเล็ก", "กาแฟซอง 3-in-1 เนสกาแฟ", "บัตรเติมเงินโทรศัพท์"], ["พลอย", "มายด์", "ไอซ์", "แบงค์", "เมย์", "มินท์", "นิว", "บอล", "ต้น", "มุก", "เฟิร์น", "เจมส์", "เฟิร์ส", "ออม", "น้ำ", "เนย", "ฟลุ๊ค", "บิ๊ก", "เจ", "เกด", "แนน", "นุ่น", "ฝ้าย", "ฟ้า", "ฝน", "แพรว", "แพร", "พิม", "เพลง", "แป้ง", "ปอ", "ปาล์ม", "ปอนด์", "ปั๊ม", "เป้", "บอส", "เบส", "เบนซ์", "เบียร์", "บูม", "บีม", "โบว์", "โบนัส", "เบลล์", "แบม", "ปุ๊ก", "ปุ้ย", "ปู", "ปลา", "ปิง", "โอม", "อาร์ม", "อาร์ต", "อั้ม", "อ๊อฟ", "แอม", "แอน", "แอล", "เอิร์ธ", "เอ็ม", "เอก", "โอ๊ต", "โอ", "ไนท์", "นัท", "น็อต", "นิก", "นุ๊ก", "โน๊ต", "ไนซ์", "เตย", "ตาล", "ตูน", "เต้", "เตอร์", "ตี๋", "ตั้ม", "โต้ง", "ที", "ท็อป", "ไทม์", "ฟิล์ม", "โฟล์ค", "โฟม", "แฟน", "เฟรม", "แฟรงค์", "กิ๊ฟ", "ก้อย", "กาย", "กันต์", "เกม", "กอล์ฟ", "ก้อง", "กุ้ง", "ข้าว", "ขวัญ", "ครีม", "เค้ก", "แชมป์"]], TOPICS=["เมนูตามสั่ง","ของใน 7-11","ชื่อโหล"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const norm=s=>s.normalize("NFC").toLowerCase().replace(/[\s.\-_,()\/\u200b]/g,"");
+const KEY="top100state_v1", PER=10, PAGES=10, pts=r=>101-r;
+let topic=0, page=0, hide=false, timer=null, flash=0, names={}, all={0:{},1:{},2:{}};
+const toList=o=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,[].concat(v)]));
+function load(){
+  let s=null; try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  all={0:{},1:{},2:{}}; names={};
+  if(s&&typeof s==="object"){for(const t of [0,1,2])all[t]=toList(s[t]); if(s.names&&typeof s.names==="object")names=s.names}
+}
+const pack=()=>JSON.stringify({...all,names});
+const save=()=>{try{localStorage.setItem(KEY,pack())}catch(e){}};
+load();
+const gname=g=>(names[g]&&String(names[g]).trim())||"กลุ่ม "+g;
+function buildG(){const v=$("g").value||"1";$("g").innerHTML="";for(let i=1;i<=12;i++)$("g").add(new Option(gname(i),i));$("g").value=v}
+function buildNames(){$("names").innerHTML=Array.from({length:12},(_,i)=>`<label>กลุ่ม ${i+1}<input data-g="${i+1}" maxlength="20" autocomplete="off" value="${esc(names[i+1]||"")}" placeholder="กลุ่ม ${i+1}"></label>`).join("")}
+$("names").addEventListener("input",e=>{
+  const g=e.target.dataset.g; if(!g)return;
+  const v=e.target.value.trim(); if(v)names[g]=v; else delete names[g];
+  push("names/g"+g,v||null); save(); buildG(); renderAll();
+});
+buildG(); buildNames();
+for(let p=0;p<PAGES;p++)$("jump").add(new Option(`อันดับ ${p*PER+1}–${p*PER+PER}`,p));
+
+
+// ---------- ฉากปกพิกเซลอาร์ต (วาดเป็น SVG ขยายเต็มจอได้) ----------
+(function(){
+  const W=192,H=100,o=[], R=(x,y,w,h,c)=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`);
+  const disc=(cx,cy,r,c)=>{for(let y=-r;y<=r;y++){const hw=Math.floor(Math.sqrt(r*r-y*y+.5));R(cx-hw,cy+y,hw*2+1,1,c)}};
+  let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  [["#14146e",0],["#3b148c",27],["#6a1b9a",54],["#9c27a8",81]].forEach(([c,y])=>R(0,y,W,27,c));
+  for(let i=0;i<80;i++)R(Math.floor(rnd()*W),Math.floor(rnd()*72),1,1,rnd()<.2?"#ffd54f":"#fff");
+  [[18,14],[74,8],[128,30],[184,46],[10,52],[96,44]].forEach(([x,y])=>{R(x,y-2,1,5,"#fff");R(x-2,y,5,1,"#fff")});
+  disc(156,17,10,"#fff2a8"); [[-4,-3,3],[3,3,2],[1,-6,2]].forEach(([x,y,s])=>R(156+x,17+y,s,s,"#e6d27a"));
+  const mtn=(cx,h,c)=>{for(let i=0;i<h;i++)R(cx-i,90-h+i,i*2+1,1,c)};
+  mtn(28,26,"#2b1d96");mtn(78,34,"#251a8a");mtn(124,24,"#2b1d96");mtn(176,30,"#251a8a");
+  R(0,90,W,3,"#f4fbff"); R(0,93,W,7,"#27b5d8");
+  for(let i=0;i<14;i++)R(Math.floor(rnd()*W),94+Math.floor(rnd()*5),4+Math.floor(rnd()*6),1,"#8fe6f7");
+  function pine(x,base,tiers,k=1){
+    R(x-1,base-3,3,4,"#6d4c41"); const top=base-3-tiers*5;
+    for(let t=0;t<tiers;t++)for(let l=0;l<5;l++){
+      const hw=Math.round((1+l+t)*k), y=top+t*5+l;
+      R(x-hw,y,hw*2+1,1,l===0?"#e8f5e9":(l%2?"#2e7d32":"#388e3c"));
+    }
+    return top;
+  }
+  [42,100,120,140].forEach((x,i)=>pine(x,89,i%2?3:4));
+  // ต้นคริสต์มาสใหญ่
+  const top=pine(176,89,7,1.5);
+  R(176,top-9,1,9,"#ffd54f");R(176-4,top-5,9,1,"#ffd54f");disc(176,top-5,3,"#ffd54f");R(176,top-5,1,1,"#fff8c4");
+  for(let t=0;t<7;t++)for(let l=1;l<5;l+=2){const hw=Math.round((1+l+t)*1.5),y=top+t*5+l,s=(t+l)%2?1:-1; R(176+s*Math.max(1,hw-3),y,2,2,(t+l)%3?"#ff5252":"#fff176")}
+  // ของขวัญ
+  const gift=(x,y,c)=>{R(x,y,7,5,c);R(x+3,y,1,5,"#ffd54f");R(x,y+2,7,1,"#ffd54f")};
+  gift(154,85,"#d32f2f");gift(162,87,"#8e24aa");gift(30,86,"#1e88e5");
+  // มนุษย์หิมะ
+  const sx=17; disc(sx,81,9,"#fff");disc(sx,69,7,"#fff");disc(sx,59,5,"#fff");
+  R(sx-2,58,1,1,"#111");R(sx+2,58,1,1,"#111");R(sx,60,4,1,"#ff9800");
+  R(sx-5,54,11,2,"#fff");R(sx-4,49,9,5,"#d32f2f");R(sx+4,47,3,3,"#fff");
+  R(sx-6,63,13,2,"#d32f2f");R(sx+3,65,3,6,"#d32f2f");
+  R(sx-15,67,8,1,"#6d4c41");R(sx+8,66,8,1,"#6d4c41");R(sx-15,65,1,2,"#6d4c41");R(sx+15,64,1,2,"#6d4c41");
+  [68,73,78].forEach(y=>R(sx,y,1,1,"#111"));
+  $("scene").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">${o.join("")}</svg>`;
+})();
+
+// ---------- ค้นหา (คล้ายเช็คลอตเตอรี่) ----------
+function variants(x){
+  const v=[x], m=x.match(/\((.*)\)/);
+  if(m)v.push(x.replace(/\(.*\)/,""),m[1]);
+  return v.map(norm).filter(Boolean);
+}
+function search(t,text){
+  const q=norm(text); if(!q)return [];
+  const out=[];
+  DATA[t].forEach((x,i)=>{
+    const vs=variants(x); let s=0;
+    if(vs.includes(q))s=3;
+    else if(vs.some(v=>v.includes(q)))s=2;
+    else if(vs.some(v=>v.length>=3&&q.includes(v)))s=1;
+    if(s)out.push({i,s});
+  });
+  return out.sort((a,b)=>b.s-a.s||a.i-b.i);
+}
+function matchHtml(text,mode){
+  if(!text)return "";
+  const r=search(topic,text);
+  if(!r.length){
+    const other=[0,1,2].filter(t=>t!==topic&&search(t,text).length).map(t=>TOPICS[t]);
+    return `<div class="rescard bad">❌ "${esc(text)}" ไม่ติดอันดับในหัวข้อ ${esc(TOPICS[topic])}</div>`+(other.length?`<p class="hint">แต่พบในหัวข้อ: ${other.map(esc).join(", ")} (กดแท็บหัวข้อด้านบนเพื่อสลับ)</p>`:"");
+  }
+  return (r[0].s===3?"":`<p class="hint">ไม่มีคำที่ตรงเป๊ะ — พบคำใกล้เคียง ${r.length} รายการ</p>`)+
+    r.slice(0,10).map(({i,s})=>{
+      const o=all[topic]["r"+(i+1)]||[], mine=o.some(x=>x.g===+$("g").value);
+      const st=o.length?`ตอบแล้ว: ${o.map(x=>esc(gname(x.g))).join(", ")}`:"ยังไม่มีใครตอบ";
+      const btn=mode==="rec"?`<button type="button" data-rec="${i}" ${mine?"disabled":""}>${mine?`✓ ${esc(gname($("g").value))} ได้แล้ว`:`ให้ ${esc(gname($("g").value))}`}</button>`:`<button type="button" data-go="${i}">ดูในสไลด์</button>`;
+      return `<div class="rescard ${s===3?"ok":"near"}"><div><span class="num">#${i+1}</span> <b>${esc(DATA[topic][i])}</b><br><small>${pts(i+1)} คะแนน · ${st}</small></div>${btn}</div>`;
+    }).join("")+(r.length>10?`<p class="hint">แสดง 10 จาก ${r.length} รายการ — พิมพ์ให้เจาะจงขึ้น</p>`:"");
+}
+const renderRes=()=>{$("res").innerHTML=matchHtml($("a").value.trim(),"rec")};
+const renderS=()=>{$("scur").textContent=TOPICS[topic];$("sres").innerHTML=matchHtml($("sq").value.trim(),"view")};
+function record(i){
+  const k="r"+(i+1), list=all[topic][k]||[];
+  const g=+$("g").value, n=$("n").value.trim();
+  if(list.some(x=>x.g===g))return;
+  all[topic][k]=[...list,{g,n,ts:Date.now()}]; save(); push(spath(topic,i+1,g),{g,n,ts:Date.now()});
+  $("msg").textContent=`บันทึกแล้ว: "${DATA[topic][i]}" อันดับ ${i+1} ได้ ${pts(i+1)} คะแนน → ${gname(g)}`;
+  $("a").value=""; page=Math.floor(i/PER); renderAll(); $("a").focus();
+}
+function renderRecent(){
+  const a=[];
+  for(const t of [0,1,2])for(const [k,v] of Object.entries(all[t]))v.forEach(x=>a.push({t,r:+k.slice(1),...x}));
+  a.sort((x,y)=>(y.ts||0)-(x.ts||0));
+  $("recent").innerHTML=a.slice(0,36).map(x=>`<div class="rec"><span>${esc(TOPICS[x.t])} · #${x.r} <b>${esc(DATA[x.t][x.r-1])}</b> → ${esc(gname(x.g))}${x.n?" ("+esc(x.n)+")":""} · ${pts(x.r)} คะแนน</span><button type="button" data-del="${x.t}:${x.r}:${x.g}" aria-label="ลบ">✕</button></div>`).join("")||`<p class="hint">ยังไม่มีการบันทึก</p>`;
+}
+
+// ---------- สไลด์ ----------
+function byText(o){
+  if(o.length===1)return esc(gname(o[0].g))+(o[0].n?" · "+esc(o[0].n):"");
+  const g=o.map(x=>x.g).sort((a,b)=>a-b);
+  return g.some(x=>names[x])?g.map(x=>esc(gname(x))).join(", "):"กลุ่ม "+g.join(", ");
+}
+function renderSlide(){
+  const s=page*PER, got=Object.keys(all[topic]).length;
+  $("stitle").textContent=`${TOPICS[topic]} · อันดับ ${s+1}–${s+PER}`;
+  $("pg").textContent=`${page+1}/${PAGES}`;
+  $("prog").textContent=`ตอบแล้ว ${got}/100`;
+  $("jump").value=page;
+  $("slide").innerHTML=`<div class="slide">`+DATA[topic].slice(s,s+PER).map((w,j)=>{
+    const r=s+j+1, o=all[topic]["r"+r], show=!hide||o;
+    return `<div class="srow${o?" got":""}${r===flash?" flash":""}" role="listitem"><span class="num">${r}</span><span>${show?esc(w):"• • • • •"}</span><span class="p">${pts(r)}</span><span class="by">${o?byText(o):""}</span></div>`;
+  }).join("")+`</div>`;
+}
+const go=d=>{page=(page+d+PAGES)%PAGES;renderSlide()};
+
+// ---------- ตารางคะแนน ----------
+function row(cells,tag="td"){return "<tr>"+cells.map(c=>`<${tag}>${c}</${tag}>`).join("")+"</tr>"}
+function renderScores(){
+  const groups=Array.from({length:12},(_,i)=>({g:i+1,s:[0,0,0],sum:0})), people={};
+  [0,1,2].forEach(t=>Object.entries(all[t]||{}).forEach(([k,list])=>list.forEach(v=>{
+    const p=101-k.slice(1), G=groups[v.g-1]; if(!G)return;
+    G.s[t]+=p; G.sum+=p;
+    if(!v.n)return;
+    const id=v.g+"|"+v.n; (people[id]=people[id]||{n:v.n,g:v.g,sum:0,c:0}); people[id].sum+=p; people[id].c++;
+  })));
+  const rank=(list,x)=>1+list.filter(y=>y.sum>x.sum).length;
+  const medal=r=>["🏆","🥈","🥉"][r-1]||r;
+  $("score").innerHTML=row(["อันดับ","กลุ่ม",...TOPICS,"รวม"],"th")+[...groups].sort((a,b)=>b.sum-a.sum||a.g-b.g).map(x=>row([x.sum?medal(rank(groups,x)):"-",esc(gname(x.g)),...x.s,`<span class="num">${x.sum}</span>`])).join("");
+  const P=Object.values(people).sort((a,b)=>b.sum-a.sum).filter(x=>rank(Object.values(people),x)<=10);
+  $("mvp").innerHTML=row(["อันดับ","ชื่อ","กลุ่ม","ข้อ","คะแนน"],"th")+(P.map(x=>row([medal(rank(P,x)),esc(x.n),esc(gname(x.g)),x.c,`<span class="num">${x.sum}</span>`])).join("")||row(["-","ยังไม่มีข้อมูล","","",""]));
+}
+function renderAll(){
+  $("cur").textContent=TOPICS[topic];
+  const tabs=TOPICS.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===topic}">${t}</button>`).join("");
+  $("tabs").innerHTML=tabs; $("tabs2").innerHTML=tabs; $("tabs3").innerHTML=tabs;
+  renderSlide(); renderRes(); renderScores(); renderRecent(); if(!$("sm").hidden)renderS();
+}
+
+// ---------- ปุ่มต่าง ๆ ----------
+const tabClick=e=>{const i=e.target.dataset.i;if(i!==undefined){topic=+i;page=0;$("msg").textContent="";renderAll()}};
+$("tabs").onclick=tabClick; $("tabs2").onclick=tabClick; $("tabs3").onclick=tabClick;
+const openS=()=>{$("sm").hidden=false;renderS();$("sq").focus();$("sq").select()};
+const closeS=()=>{$("sm").hidden=true};
+$("sbtn").onclick=openS; $("sclose").onclick=closeS;
+$("sm").onclick=e=>{if(e.target===$("sm"))closeS()};
+$("sq").addEventListener("input",renderS);
+$("sres").onclick=e=>{
+  const b=e.target.closest("[data-go]"); if(!b)return;
+  const i=+b.dataset.go; page=Math.floor(i/PER); flash=i+1; closeS(); renderSlide();
+  setTimeout(()=>{flash=0;renderSlide()},3000);
+};
+$("prev").onclick=()=>go(-1); $("next").onclick=()=>go(1);
+$("jump").onchange=e=>{page=+e.target.value;renderSlide()};
+$("play").onclick=()=>{
+  if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>go(1),8000);
+  $("play").setAttribute("aria-pressed",!!timer);
+  $("play").textContent=timer?"⏸ หยุดเล่นอัตโนมัติ":"▶ เล่นอัตโนมัติ";
+};
+$("hide").onclick=()=>{hide=!hide;$("hide").setAttribute("aria-pressed",hide);renderSlide()};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("sm").hidden){closeS();return}
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key==="ArrowRight")go(1); else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key==="/"){e.preventDefault();openS()}
+});
+$("a").addEventListener("input",renderRes);
+$("g").addEventListener("change",renderRes);
+$("res").onclick=e=>{const b=e.target.closest("[data-rec]"); if(b)record(+b.dataset.rec)};
+$("recent").onclick=e=>{
+  const d=e.target.dataset.del; if(!d)return;
+  const [t,r,g]=d.split(":");
+  if(confirm(`ลบคำตอบอันดับ ${r} (${TOPICS[+t]}) ของ ${gname(g)} ออก?`)){
+    push(spath(t,r,g),null);
+    const k="r"+r, left=(all[+t][k]||[]).filter(x=>x.g!==+g);
+    if(left.length)all[+t][k]=left; else delete all[+t][k];
+   save();renderAll()}
+};
+// เปิดหลายหน้าต่างในเครื่องเดียวกัน (หน้าต่างผู้คุมเกม + หน้าต่างฉายจอ) ให้ซิงก์กัน
+window.addEventListener("storage",e=>{if(e.key===KEY){load();buildG();buildNames();renderAll()}});
+$("exp").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([pack()],{type:"application/json"}));
+  a.download="top100-scores.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{const s=JSON.parse(await f.text()); for(const t of [0,1,2])all[t]=toList(s[t]); names=(s.names&&typeof s.names==="object")?s.names:{}; save(); if(db)db.set(remote()).catch(netErr); buildG(); buildNames(); renderAll(); $("msg").textContent="โหลดข้อมูลสำรองแล้ว"}
+  catch(err){$("msg").textContent="ไฟล์ไม่ถูกต้อง"}
+  e.target.value="";
+};
+$("rst").onclick=()=>{
+  if(confirm("ล้างคะแนนทั้งหมดของทุกเครื่องจริงหรือไม่? (กด 'สำรองข้อมูล' ไว้ก่อนได้)")){all={0:{},1:{},2:{}};push("scores",null);save();renderAll();$("msg").textContent="ล้างคะแนนแล้ว"}
+};
+// จุดบอกหน้าปัจจุบัน
+if("IntersectionObserver" in window){
+  const links=[...document.querySelectorAll("#dots a")];
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));
+  }),{threshold:.5});
+  document.querySelectorAll(".page").forEach(p=>io.observe(p));
+}
+// ---------- ซิงก์ออนไลน์หลายเครื่อง (Firebase Realtime Database) ----------
+let db=null;
+try{
+  firebase.initializeApp({
+    apiKey:"AIzaSyAs8z3UUxIj1WtB34wiWsM5PPUhzzYJSFc",
+    authDomain:"top100-game.firebaseapp.com",
+    databaseURL:"https://top100-game-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId:"top100-game",
+    appId:"1:236570823492:web:35e053aa00633dc21ca511"
+  });
+  db=firebase.database().ref("top100");
+}catch(e){}
+const netErr=()=>{$("net").textContent="⚠️ บันทึกออนไลน์ไม่สำเร็จ ตรวจ Rules ใน Firebase"};
+// เขียนเฉพาะจุดของแต่ละกลุ่ม ผู้คุมหลายคนกดพร้อมกันจึงไม่ทับกัน
+const push=(path,val)=>{if(db)db.child(path).set(val).catch(netErr)};
+const spath=(t,r,g)=>`scores/t${t}/r${r}/g${g}`;
+const remote=()=>{
+  const o={names:{},scores:{}};
+  for(let g=1;g<=12;g++)if(names[g])o.names["g"+g]=names[g];
+  for(const t of [0,1,2])for(const [k,list] of Object.entries(all[t]))for(const v of list)((o.scores["t"+t]??={})[k]??={})["g"+v.g]=v;
+  return o;
+};
+if(db){
+  db.on("value",snap=>{
+    const d=snap.val()||{}; names={};
+    for(let g=1;g<=12;g++)if(d.names&&d.names["g"+g])names[g]=d.names["g"+g];
+    for(const t of [0,1,2])all[t]=Object.fromEntries(Object.entries((d.scores||{})["t"+t]||{}).map(([k,v])=>[k,Object.values(v)]));
+    save(); buildG(); if(!$("names").contains(document.activeElement))buildNames(); renderAll();
+  },netErr);
+  firebase.database().ref(".info/connected").on("value",c=>{$("net").textContent=c.val()?"🟢 ออนไลน์ คะแนนซิงก์ทุกเครื่อง":"🔴 ออฟไลน์ อย่าเพิ่งปิดหน้านี้ รอเน็ตกลับมา"});
+}
+// จำกลุ่มที่เครื่องนี้คุมไว้ รีเฟรชแล้วไม่เด้งกลับไปกลุ่ม 1
+try{$("g").value=localStorage.getItem("top100group")||"1"}catch(e){}
+$("g").addEventListener("change",()=>{try{localStorage.setItem("top100group",$("g").value)}catch(e){}});
+
+renderAll();
+</script></body></html>
